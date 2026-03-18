@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.dbas.psychologyvrsocket.mapper.SocketMapper">
+
+	<select id="selectSocketSession" parameterType="HashMap" resultType="HashMap">
+		SELECT *
+		FROM USER_SOCKET_SESSION
+		WHERE user_id = #{userId}
+	</select>
+
+	<insert id="insertSocketSession" parameterType="HashMap">
+        INSERT INTO USER_SOCKET_SESSION (
+            user_id
+            , session_id
+        )
+        VALUE (
+            #{userId}
+            , #{sessionId}
+        )
+    
+    </insert>
+
+    <update id="updateSocketSession" parameterType="HashMap">
+		UPDATE USER_SOCKET_SESSION
+		SET
+			session_id = #{sessionId}
+		WHERE user_id = #{userId}
+	</update>
+    
+    <delete id="deleteSocketSession" parameterType="HashMap">
+        DELETE FROM USER_SOCKET_SESSION
+		WHERE user_id = #{userId}
+    </delete>
+
+</mapper>
